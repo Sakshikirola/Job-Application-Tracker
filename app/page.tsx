@@ -1,5 +1,6 @@
 import {Button} from "@/components/ui/button"
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function Home(){
   return (
@@ -11,9 +12,11 @@ export default function Home(){
           <h1 className="text-black mb-6 text-6xl font-bold">A better way to track your job application.</h1>
           <p className="text-muted-foreground mb-10 text-xl">Capture, Organize and manage your job search in one place.</p>
           <div className="flex flex-col items-center gap-4">
-            <Button size="lg" className="h-12 px-8 text-lg font-md">Start for free</Button>
+            <Link href="/sign-up">
+              <Button size="lg" className="h-12 px-8 text-lg font-md">Start for free <ArrowRight className="ml-2"/></Button>
+            </Link>
             <p className="text-sm text-muted-foreground">
-              Free forever. No credit card required. <ArrowRight className="ml-2"/>
+              Free forever. No credit card required. 
             </p>
           </div>
         </div>
