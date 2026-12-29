@@ -17,7 +17,7 @@ export default function Home(){
             <Link href="/sign-up">
               <Button size="lg" className="h-12 px-8 text-lg font-md">Start for free <ArrowRight className="ml-2"/></Button>
             </Link>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground"> 
               Free forever. No credit card required. 
             </p>
           </div>
