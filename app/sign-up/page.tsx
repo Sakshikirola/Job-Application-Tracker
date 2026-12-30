@@ -5,8 +5,20 @@ import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,} 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function SignUp() {
+
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState("") 
+
+  async function handleSubmit(e: React.FormEvent){
+    
+  }
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-white p-4">
@@ -23,20 +35,23 @@ export default function SignUp() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name" className="text-gray-700">Name</Label>
-              <Input id="name" type="text" placeholder="John Doe" required
+              <Input id="name" type="text" placeholder="John Doe" value={name} 
+               onChange={(e) => setName(e.target.value)} required
                 className="border-gray-300 focus:border-primary focus:ring-primary"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email" className="text-gray-700">Email</Label>
-              <Input id="email" type="email" placeholder="you@example.com" required
-                className="border-gray-300 focus:border-primary focus:ring-primary"
+              <Input id="email" type="email" placeholder="you@example.com" value={email} 
+                onChange={(e) => setEmail(e.target.value)} required
+                className="border-gray-300 focus:border-primary focus:ring-primary" 
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password" className="text-gray-700">Password</Label>
-              <Input id="password" type="password" required minLength={8}
-                className="border-gray-300 focus:border-primary focus:ring-primary"
+              <Input id="password" type="password" value={password} required 
+                onChange={(e) => setPassword(e.target.value)} minLength={8} 
+                className="border-gray-300 focus:border-primary focus:ring-primary" 
               />
             </div>
           </CardContent>
