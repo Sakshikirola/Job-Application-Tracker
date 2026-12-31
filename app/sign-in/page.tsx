@@ -35,7 +35,7 @@ export default function SignIn() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col space-y-4">
-            <Button type="submit"
+            <Button type="submit" 
               className="w-full bg-primary hover:bg-primary/90"
             >
               Sign In 
