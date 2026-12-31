@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useState } from "react";
 import { signUp } from "@/lib/auth/auth-client";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation"; 
 
 export default function SignUp() {
 
