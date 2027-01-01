@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation"; 
+import { signIn } from "@/lib/auth/auth-client";
 
 export default function SignIn() {
 
@@ -25,13 +26,13 @@ export default function SignIn() {
       setLoading(true);
   
       try{
-        const result = await signUp.email({ 
+        const result = await signIn.email({ 
           email,
           password 
         });
   
         if(result.error){
-          setError(result.error.message ?? "Failed to signUp")
+          setError(result.error.message ?? "Failed to signIn")
         } else {
           router.push("/dashboard"); 
         }
@@ -56,6 +57,11 @@ export default function SignIn() {
         </CardHeader>
         <form className="space-y-4">
           <CardContent className="space-y-4">
+            {error && (
+              <div className="rounded-md bg-destructive/15 p-3 text-sm  text-destructive">
+                {error}
+              </div> 
+            )}
             <div className="space-y-2">
               <Label htmlFor="email" className="text-gray-700">Email</Label>
               <Input id="email" type="email" placeholder="you@example.com" required
