@@ -5,8 +5,43 @@ import {Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,} 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation"; 
 
 export default function SignIn() {
+
+  const [name, setName] = useState("")
+    const [email, setEmail] = useState("")
+    const [password, setPassword] = useState("")
+  
+    const [error, setError] = useState("")
+    const [loading, setLoading] = useState(false) 
+  
+    const router = useRouter();
+  
+    async function handleSubmit(e: React.FormEvent){
+      e.preventDefault();
+      setError("");
+      setLoading(true);
+  
+      try{
+        const result = await signUp.email({ 
+          email,
+          password 
+        });
+  
+        if(result.error){
+          setError(result.error.message ?? "Failed to signUp")
+        } else {
+          router.push("/dashboard"); 
+        }
+      } catch(err){ 
+         setError("An unexpected error occurred");
+      } finally{
+        setLoading(false);
+      }
+    }
+  
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-white p-4">
