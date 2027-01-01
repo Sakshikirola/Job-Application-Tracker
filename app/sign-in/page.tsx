@@ -55,7 +55,7 @@ export default function SignIn() {
             Enter your credentials to access your account 
           </CardDescription>
         </CardHeader>
-        <form className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <CardContent className="space-y-4">
             {error && (
               <div className="rounded-md bg-destructive/15 p-3 text-sm  text-destructive">
@@ -64,13 +64,15 @@ export default function SignIn() {
             )}
             <div className="space-y-2">
               <Label htmlFor="email" className="text-gray-700">Email</Label>
-              <Input id="email" type="email" placeholder="you@example.com" required
+              <Input id="email" type="email" placeholder="you@example.com" value={email} 
+                onChange={(e) => setEmail(e.target.value)} required 
                 className="border-gray-300 focus:border-primary focus:ring-primary"
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password" className="text-gray-700">Password</Label>
-              <Input id="password" type="password" required minLength={8}
+              <Input id="password" type="password" value={password} 
+                onChange={(e) => setPassword(e.target.value)} required minLength={8}
                 className="border-gray-300 focus:border-primary focus:ring-primary"
               />
             </div>
@@ -78,8 +80,9 @@ export default function SignIn() {
           <CardFooter className="flex flex-col space-y-4">
             <Button type="submit" 
               className="w-full bg-primary hover:bg-primary/90"
+              disabled={loading}
             >
-              Sign In 
+              {loading ? "Signing in..." : "Sign In"}
             </Button>
             <p className="text-center text-sm text-gray-600">
               Don't have an account?{" "} 
