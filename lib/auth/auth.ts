@@ -2,6 +2,7 @@ import dns from "node:dns";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
+import { headers } from "next/headers";
 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
@@ -14,3 +15,11 @@ export const auth = betterAuth({
     enabled: true,
   },
 });
+
+export async function getSession(){
+  const result = await auth.api.getSession({
+    headers: await headers()
+  });
+
+  return result;
+}
