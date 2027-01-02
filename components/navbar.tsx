@@ -1,11 +1,16 @@
+"use client"
+
 import { Briefcase } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { getSession } from "@/lib/auth/auth";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuTrigger, DropdownMenuGroup } from "./ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import SignOutButton from "./ui/sign-out-btn";
+import { useSession } from "@/lib/auth/auth-client";
 
-export default async function Navbar(){
+export default function Navbar(){
 
-    const session = await getSession(); 
+    const{ data:session } = useSession();
 
     return (
      <nav className="border-b border-gray-200 bg-white">
@@ -22,6 +27,29 @@ export default async function Navbar(){
                 Dashboard 
              </Button>
            </Link>
+           <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Button variant="ghost">
+                <Avatar>
+                  <AvatarFallback className="bg-primary text-white">
+                   {session.user.name[0].toUpperCase()}  
+                  </AvatarFallback>
+                </Avatar>
+              </Button>
+            </DropdownMenuTrigger>
+
+            <DropdownMenuContent>
+              <DropdownMenuGroup>
+              <DropdownMenuLabel>
+                <div>
+                  <p>{session.user.name}</p>
+                  <p>{session.user.email}</p>
+                </div>
+              </DropdownMenuLabel>
+              <SignOutButton/>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+           </DropdownMenu>
           </>) :
           <>
            <Link href="/sign-in" className="text-gray-700 hover:text-black">
